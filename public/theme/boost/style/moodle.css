@@ -34240,6 +34240,41 @@ img.icon {
   color: var(--mds-text-feedback-info, #00475a);
 }
 
+[data-bs-theme=dark] #swagger-ui .info .title,
+[data-bs-theme=dark] #swagger-ui .info p,
+[data-bs-theme=dark] #swagger-ui .opblock-tag,
+[data-bs-theme=dark] #swagger-ui .opblock-tag small,
+[data-bs-theme=dark] #swagger-ui .opblock-tag .small,
+[data-bs-theme=dark] #swagger-ui .opblock,
+[data-bs-theme=dark] #swagger-ui .opblock-summary-path,
+[data-bs-theme=dark] #swagger-ui .opblock-summary-description,
+[data-bs-theme=dark] #swagger-ui .opblock-description-wrapper,
+[data-bs-theme=dark] #swagger-ui .opblock-description-wrapper p,
+[data-bs-theme=dark] #swagger-ui .parameter__name,
+[data-bs-theme=dark] #swagger-ui .parameter__type,
+[data-bs-theme=dark] #swagger-ui .col_header,
+[data-bs-theme=dark] #swagger-ui .responses-inner,
+[data-bs-theme=dark] #swagger-ui .responses-inner h4,
+[data-bs-theme=dark] #swagger-ui .responses-inner .h4,
+[data-bs-theme=dark] #swagger-ui .responses-inner h5,
+[data-bs-theme=dark] #swagger-ui .responses-inner .h5,
+[data-bs-theme=dark] #swagger-ui .responses-inner .tab li,
+[data-bs-theme=dark] #swagger-ui .response-col_status,
+[data-bs-theme=dark] #swagger-ui .response-col_links,
+[data-bs-theme=dark] #swagger-ui .authorization__btn,
+[data-bs-theme=dark] #swagger-ui .opblock-control-arrow,
+[data-bs-theme=dark] #swagger-ui .expand-operation {
+  color: var(--mds-text-default);
+}
+[data-bs-theme=dark] #swagger-ui .authorization__btn svg,
+[data-bs-theme=dark] #swagger-ui .opblock-control-arrow svg,
+[data-bs-theme=dark] #swagger-ui .expand-operation svg {
+  fill: currentColor;
+}
+[data-bs-theme=dark] #swagger-ui .authorization__btn .unlocked {
+  opacity: 1;
+}
+
 /**
  Blocks
  */
