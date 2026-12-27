@@ -19,6 +19,7 @@ namespace core\check\environment;
 use core\check\check;
 use core\check\result;
 use core\output\action_link;
+use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\HandlerStack;
 
 /**
@@ -105,9 +106,11 @@ class router extends check {
         $client = \core\di::get(\core\http_client::class);
 
         $clientoptions = [
+            'connect_timeout' => 5,
+            'timeout' => 10,
             'http_errors' => false,
             'allow_redirects' => false,
-            // Override the Handler Stack to ensure that no caching is used, an that the security helper is not applied.
+            // Override the Handler Stack to ensure that no caching is used, and that the security helper is not applied.
             'handler' => HandlerStack::create(),
         ];
 
@@ -123,6 +126,7 @@ class router extends check {
                 $code = $response->getStatusCode();
                 $codetitle = $response->getReasonPhrase();
             } catch (\GuzzleHttp\Exception\GuzzleException $e) {
+                $response = $e instanceof RequestException ? $e->getResponse() : null;
                 $code = $e->getCode();
                 $codetitle = $e->getMessage();
             }
@@ -135,7 +139,7 @@ class router extends check {
                 'statuscode' => $code,
                 'statuscodetitle' => $codetitle,
             ];
-            if ($code === $test['expectedcode']) {
+            if ($response !== null && $code === $test['expectedcode']) {
                 $results[] = new result(
                     result::OK,
                     get_string('routerconfigureddetails', 'admin', $resultprops),
@@ -151,6 +155,10 @@ class router extends check {
                         get_string('routerdocs', 'admin'),
                     ),
                 );
+                // All probes use the same site. Stop if it did not return an HTTP response.
+                if ($response === null) {
+                    break;
+                }
             }
         }
 
