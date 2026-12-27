@@ -890,3 +890,42 @@ $notification-cta-brands: (
 .notification-label-notice {
     color: var(--mds-text-feedback-info, #00475a);
 }
+
+// Swagger UI uses fixed dark text and dims the unlocked padlock on a light background.
+#swagger-ui {
+    @include dark-mode {
+        .info .title,
+        .info p,
+        .opblock-tag,
+        .opblock-tag small,
+        .opblock,
+        .opblock-summary-path,
+        .opblock-summary-description,
+        .opblock-description-wrapper,
+        .opblock-description-wrapper p,
+        .parameter__name,
+        .parameter__type,
+        .col_header,
+        .responses-inner,
+        .responses-inner h4,
+        .responses-inner h5,
+        .responses-inner .tab li,
+        .response-col_status,
+        .response-col_links,
+        .authorization__btn,
+        .opblock-control-arrow,
+        .expand-operation {
+            color: var(--mds-text-default);
+        }
+
+        .authorization__btn svg,
+        .opblock-control-arrow svg,
+        .expand-operation svg {
+            fill: currentColor;
+        }
+
+        .authorization__btn .unlocked {
+            opacity: 1;
+        }
+    }
+}
