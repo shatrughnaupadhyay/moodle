@@ -30,9 +30,9 @@
         ]
     }
 }}
-<label>
+<label class="d-flex align-items-center gap-2 mb-0">
     {{#str}}show{{/str}}
-    <select name="perpage" class="mt-1 form-select ignoredirty" id="{{uniqid}}-perpage">
+    <select name="perpage" class="form-select w-auto ignoredirty" id="{{uniqid}}-perpage">
         {{#options}}
             <option value="{{value}}" {{#selected}}selected{{/selected}}>{{name}}</option>
         {{/options}}
