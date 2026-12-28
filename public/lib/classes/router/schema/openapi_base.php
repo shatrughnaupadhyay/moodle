@@ -65,8 +65,8 @@ abstract class openapi_base {
     /**
      * Get the suffix which distinguishes a customised instance from the default component of the same class.
      *
-     * The suffix is derived from the state of the instance, so names do not depend on the order in which instances
-     * are encountered, nor on the specification or path they are used in. It is calculated once per instance.
+     * Derive the suffix from the component description so that names are independent of registration order.
+     * It is calculated once per instance, even when the reference is requested before registration.
      *
      * @return string
      */
@@ -79,14 +79,14 @@ abstract class openapi_base {
         $classname = get_class($this);
         if (!array_key_exists($classname, $defaulthashes)) {
             try {
-                $defaulthashes[$classname] = static::get_state_hash(new $classname());
+                $defaulthashes[$classname] = static::get_reference_hash(new $classname());
             } catch (\Throwable) {
                 // Classes which cannot be constructed without arguments have no default, so every instance is a variant.
                 $defaulthashes[$classname] = null;
             }
         }
 
-        $hash = static::get_state_hash($this);
+        $hash = static::get_reference_hash($this);
         $this->referencesuffix = ($hash === $defaulthashes[$classname])
             ? ''
             : '--' . $hash;
@@ -95,16 +95,20 @@ abstract class openapi_base {
     }
 
     /**
-     * Get a short hash of the state of an object.
+     * Get a short hash of the published description, ignoring validation-only settings.
      *
-     * The reference suffix of the object, and of any nested object, is excluded so the result does not depend on whether
-     * a reference has already been requested for them.
-     *
-     * @param object $object
+     * @param self $object
      * @return string
      */
-    private static function get_state_hash(object $object): string {
-        $data = json_encode(static::get_state($object));
+    private static function get_reference_hash(self $object): string {
+        if ($object instanceof referenced_object) {
+            // Use a separate specification so nested references cannot register components in the caller's specification.
+            $description = $object->get_openapi_description(new specification());
+            $data = json_encode(static::normalise_value($description), JSON_THROW_ON_ERROR);
+        } else {
+            // Inline objects can be asked for a reference without enough information to render a description.
+            $data = json_encode(static::get_state($object));
+        }
 
         return substr(sha1($data), 0, 8);
     }
